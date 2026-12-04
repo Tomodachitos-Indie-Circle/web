@@ -1,8 +1,8 @@
 /* Variables */
 :root {
   --header-image: url('https://sadhost.neocities.org/images/layouts/wp.jpeg');
-  --body-bg-image: url(../Imagenes/fondos/kao_boon_blue.gif);
-  --content: #253a6e;
+  --body-bg-image: repeating-linear-gradient(180deg, #ffffff 0px, #ffffff 3px, #ebebeb 3px, #ebebeb 5px); /* antes: url(../Imagenes/fondos/kao_boon_blue.gif) */
+  --content: #ffffff;
 }
 
 @font-face {
@@ -14,16 +14,16 @@
 body {
   font-family: Fredoka, sans-serif;
   margin: 0;
-  background-color: #08031A;
+  background-color: #e9e9e9;
   background-size: 65px;
   background-image: var(--body-bg-image);
-  color: #fceaff;
+  color: #555555;
 }
 
 .Icono_yo {
   width: 100%;
   border-radius: 50%;
-  border: 6px solid #f4b5c1;
+  border: 6px solid #34beed;
 }
 
 * {
@@ -34,17 +34,19 @@ body {
 #container {
   max-width: 70%;
   margin: 0 auto;
+  box-shadow: 0 0 14px rgba(0, 0, 0, 0.12);
 }
 
 #container a {
-  color: #f4b5c1;
+  color: #1479b3;
   font-weight: bold;
 }
 
 /* Navbar */
 #navbar {
+  border-bottom: 3px solid #34beed;
   height: 40px;
-  background-color: #281646;
+  background-color: #ffffff;
   width: 100%;
   margin: 0 auto 5px auto;
 }
@@ -62,13 +64,13 @@ body {
 }
 
 #navbar li a {
-  color: #f4b5c1;
+  color: #1479b3;
   font-weight: 800;
   text-decoration: none;
 }
 
 #navbar li a:hover {
-  color: #a49cba;
+  color: #0b5d8a;
   text-decoration: underline;
 }
 
@@ -78,14 +80,14 @@ body {
 }
 
 aside {
-  background-color: #354f90;
+  background-color: #f2f2f2;
   width: 200px;
   padding: 20px;
   font-size: smaller;
 }
 
 main {
-  background-color: #405eac;
+  background-color: #ffffff;
   flex: 1;
   padding: 20px;
   order: 2;
@@ -103,7 +105,8 @@ main {
 
 /* Footer */
 footer {
-  background-color: #281646;
+  border-top: 3px solid #34beed;
+  background-color: #ffffff;
   width: 100%;
   height: 40px;
   padding: 1px;
@@ -112,7 +115,7 @@ footer {
 
 /* Tipografía */
 h1, h2, h3 {
-  color: #d6def3;
+  color: #1f8fc9;
 }
 
 h1 {
@@ -120,13 +123,14 @@ h1 {
 }
 
 strong {
-  color: #f4b5c1;
+  color: #1479b3;
 }
 
 /* Caja especial */
 .box {
-  background-color: #281646;
-  border: 2px solid #f4b5c1;
+  background-color: #ffffff;
+  border: 2px solid #34beed;
+  border-radius: 12px;
   padding: 10px;
 }
 
@@ -136,7 +140,7 @@ strong {
   height: 30px;
   padding: 10px;
   font-size: smaller;
-  background-color: #281646;
+  background-color: #ffffff;
 }
 
 /* === BLOG === */
@@ -162,8 +166,8 @@ strong {
 
 /* Etiqueta de “¡Nuevo!�? */
 .etiqueta-nueva {
-  background-color: #a6c9f2; /* azul cielo */
-  color: #004080;           /* azul profundo */
+  background-color: #e3f6fd; /* azul cielo */
+  color: #1479b3;           /* azul profundo */
   font-size: 0.8em;
   font-weight: 700;
   padding: 2px 6px;
@@ -172,13 +176,13 @@ strong {
   vertical-align: middle;
   font-family: 'Fredoka', sans-serif;
   user-select: none;
-  box-shadow: 0 0 5px rgba(166, 201, 242, 0.6);
+  box-shadow: 0 0 5px rgba(52, 190, 237, 0.5);
 }
 
 /* Enlace resaltado del menú */
 .reciente-link {
-  background-color: #a6c9f2;
-  color: #004080 !important;
+  background-color: #e3f6fd;
+  color: #1479b3 !important;
   padding: 4px 8px;
   border-radius: 5px;
   font-weight: 700;
@@ -187,12 +191,12 @@ strong {
 }
 
 .hidden {
-  color: #405eac
+  color: #ffffff
 }
 
 .reciente-link:hover {
-  background-color: #7fa8e1;
-  color: #002850 !important;
+  background-color: #bfeafa;
+  color: #0b5d8a !important;
 }
 
 /* Responsive */
