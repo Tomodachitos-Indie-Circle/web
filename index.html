@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximun-scale=1.0, minimun-scale=1.0">
+  <meta name="description" content="Mi pagina web wow!!!">
+  <meta name="author" content="Cazuela Web">
+  <title>☆ Cazuela Web ☆</title>
+  <link rel="stylesheet" href="css/clock.css">
+   <link rel="shortcut icon" href="Imagenes/Favicon.ico">
+</head>
+
+<body>  <div id="container">
+    <div id="headerArea">
+      <nav id="navbar">
+        <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="traduccion.html">Mis traducciones</a></li> <!--Ok de esta manera puedes hacer que se redirijan a otra pagina okei-->
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="covers.html">Covers</a></li> <!-- Si pones "target= "_blank" el link se abrira en otra pagina equis-->
+            <li><a href="redes_sociales.html">Redes sociales</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div id="flex">
+      <aside id="leftSidebar">
+        <img src="Imagenes/icono_yo.jpg" alt="Icono_yo" class="Icono_yo">
+        <h2>Acerca de mi!</h2>
+        <div class="box">
+          <p>Buenas! Soy Cazuela! Tengo 19<br> Me divierto traduciendo juegitos
+                        raros que nadie conoce al español.<br> AMO Tomodachi collection,
+                        al igual que el Kpop y el Jpop y ESPECIALMENTE el vocaloid!<br>
+                        Mi MBTI es ENFP, mi color favorito es el azul y me gusta LOONA (El grupo de kpop OBVI).</p>
+        </div>
+                <p><strong>Reglas del chat!!!!!</strong></p>
+        <ol>
+          <li>No seas pesado con los otros</li>
+          <li>Se super chachi guay obvio</li>
+          <li>No digas cosas groserias pls</li>
+        </ol>
+        <h2><iframe src="https://www3.cbox.ws/box/?boxid=3547748&boxtag=yK7j6q" width="100%" height="300px" allowtransparency="yes" allow="autoplay" frameborder="0" marginheight="0" marginwidth="0" scrolling="auto"></iframe></h2>
+
+        <style>
+            #musicplayer{ 
+                background:#281646 ; /* background color of player */
+                border:4px solid #f5a4d4; /* border around player */
+                width:100%; /* width of the player - make it 100% if you want it to fill your container */
+                padding:10px;
+                text-align:center; 
+                display:flex;
+                flex-direction:column;
+                gap:10px;
+            }
+ 
+            .songtitle, .track-info, .now-playing{
+                padding:5px;
+            }
+ 
+            .controls{
+                display:flex; 
+                flex-direction:column; 
+                gap:10px;
+            }
+ 
+            .buttons{
+                display:flex;
+                justify-content:center;
+                font-size:17px !important; /* size of controls */
+                width:100%;
+            }
+ 
+            .buttons div{
+                width:33.3%;
+            }
+ 
+            .playpause-track, .prev-track, .next-track{
+                color:#e74492; /* color of buttons */
+                font-size:35px !important; /* size of buttons */
+            }
+ 
+            .volume-icon{
+                font-size:22px !important; /* size of volume icon */
+            }
+ 
+            .seeking, .volume{
+                display:flex;
+                flex-direction:row;
+                align-items:center;
+                gap:5px;
+            }
+ 
+            .now-playing, .track-info{
+                background-color:#512c8b; /* background color of top two boxes */
+                border: 2px solid #f5a4d4;
+            }
+ 
+            .now-playing{
+                font-weight:bold;
+            }
+ 
+            input[type=range]{
+                -webkit-appearance:none; /* removes default appearance of the tracks */
+                width:100%;
+            }
+ 
+            input[type=range]:focus{
+                outline:none; /* removes outline around tracks when focusing */
+            }
+ 
+            input[type=range]::-webkit-slider-runnable-track{
+                width:100%;
+                height:4px; /* thickness of seeking track */
+                background:#e74492; /* color of seeking track */
+            }
+ 
+            input[type=range]::-webkit-slider-thumb{
+                height:10px; /* height of seeking square */
+                width:10px; /* width of seeking square */
+                border-radius:0px; /* change to 5px if you want a circle seeker */
+                background:#e74492; /* color of seeker square */
+                -webkit-appearance:none;
+                margin-top:-3px; /* fixes the weird margin around the seeker square in chrome */
+            }
+ 
+            input[type=range]::-moz-range-track{
+                width:100%;
+                height:4px; /* thickness of seeking track */
+                background:#e74492; /* color of seeking track */
+            }
+ 
+            input[type=range]::-moz-range-thumb{
+                height:10px; /* height of seeking square */
+                width:10px; /* width of seeking square */
+                border-radius:0px; /* change to 5px if you want a circle seeker */
+                background:#e74492; /* color of seeker square */
+                border:none; /* removes weird border around seeker square in firefox */
+            }
+        </style>
+    </head>
+    <body>
+        <div id="musicplayer">
+            <div class="now-playing">Playing 1 of 2</div>
+ 
+            <div class="track-info">
+                <div class="track-name">Song Name</div>
+                <div class="track-artist"></div>
+            </div>
+ 
+            <div class="controls">
+                <div class="seeking">
+                    <div class="current-time">00:00</div>
+ 
+                    <input type="range" min="1" max="100" value="0" class="seek_slider" onchange="seekTo()">
+ 
+                    <div class="total-duration">0:00</div>
+                </div>
+ 
+                <div class="buttons">
+                    <div class="prev-track" onclick="prevTrack()">&#171;</div>
+ 
+                    <div class="playpause-track" onclick="playpauseTrack()">&#9654;</div>
+ 
+                    <div class="next-track" onclick="nextTrack()">&#187;</div>
+                </div>
+ 
+                <div class="volume">
+                    <div class="volume-icon">&#128362;</div>
+                    <input type="range" min="1" max="100" value="30" class="volume_slider" onchange="setVolume()"> <!-- the default volume value is 25, change this if you want it to be higher or lower (i wouldn't recommend it bc it gets really loud) -->
+                </div>
+            </div>
+ 
+            <audio id="music" src=""></audio>
+        </div>
+ 
+        <script>
+            // initiate variables
+            let now_playing = document.querySelector(".now-playing");
+            let track_name = document.querySelector(".track-name");
+            let track_artist = document.querySelector(".track-artist");
+ 
+ 
+            let playpause_btn = document.querySelector(".playpause-track");
+            let next_btn = document.querySelector(".next-track");
+            let prev_btn = document.querySelector(".prev-track");
+ 
+            let seek_slider = document.querySelector(".seek_slider");
+            let volume_slider = document.querySelector(".volume_slider");
+            let curr_time = document.querySelector(".current-time");
+            let total_duration = document.querySelector(".total-duration");
+ 
+            let track_index = 0;
+            let isPlaying = false;
+            let updateTimer;
+ 
+            // create new audio element
+            let curr_track = document.getElementById("music");
+ 
+            //
+            // DEFINE YOUR SONGS HERE!!!!!
+            // MORE THAN FOUR SONGS CAN BE ADDED!!
+            // JUST ADD ANOTHER BRACKET WITH NAME ARTIST AND PATH
+            // CATBOX.MOE IS RECOMMENDED FOR UPLOADING MP3 FILES IF YOU DON'T HAVE NEOCITIES SUPPORTER
+            let track_list = [
+                {
+                    name:"Love",
+                    artist:"f(x)",
+                    path:"https://files.catbox.moe/sp2p1t.mp3"
+                },
+                {
+                    name:"LA chA TA",
+                    artist:"f(x)",
+                    path:"https://files.catbox.moe/bbrdo3.mp3"
+                },
+                {
+                    name:"Shadow",
+                    artist:"f(x)",
+                    path:"https://files.catbox.moe/ad8hea.mp3"
+                },
+                {
+                    name: "Sweet Witches",
+                    artist:"f(x)",
+                    path: "https://files.catbox.moe/o6kmqk.mp3",
+                },
+            ];
+            //
+            //
+            //
+            //
+            //
+ 
+            function loadTrack(track_index){
+                clearInterval(updateTimer);
+                resetValues();
+ 
+                // load a new track
+                curr_track.src = track_list[track_index].path;
+                curr_track.load();
+ 
+                // update details of the track
+                track_name.textContent = track_list[track_index].name;
+                track_artist.textContent = track_list[track_index].artist;
+                now_playing.textContent = "Tocando " + (track_index + 1) + " de " + track_list.length;
+ 
+                // set an interval of 1000 milliseconds for updating the seek slider
+                updateTimer = setInterval(seekUpdate, 1000);
+ 
+                // move to the next track if the current one finishes playing 
+                curr_track.addEventListener("ended", nextTrack);
+ 
+            }
+ 
+            // reset values
+            function resetValues(){
+                curr_time.textContent = "0:00";
+                total_duration.textContent = "0:00";
+                seek_slider.value = 0;
+            }
+ 
+            // load the first track in the tracklist
+            loadTrack(track_index);
+ 
+            // checks if song is playing
+            function playpauseTrack(){
+                if (!isPlaying) playTrack();
+                else pauseTrack();
+            }
+ 
+            // plays track when play button is pressed
+            function playTrack(){
+                curr_track.play();
+                isPlaying = true;
+ 
+                // replace icon with the pause icon
+                playpause_btn.innerHTML = '&#9646;';
+            }
+ 
+            // pauses track when pause button is pressed
+            function pauseTrack(){
+                curr_track.pause();
+                isPlaying = false;
+ 
+                playpause_btn.innerHTML = '&#9654;';
+            }
+ 
+            // moves to the next track
+            function nextTrack(){
+                if (track_index < track_list.length - 1)
+                    track_index += 1;
+                else track_index = 0;
+                loadTrack(track_index);
+                playTrack();
+            }
+ 
+            // moves to the previous track
+            function prevTrack(){
+                if (track_index > 0)
+                    track_index -= 1;
+                else track_index = track_list.length;
+                loadTrack(track_index);
+                playTrack();
+            }
+ 
+            // seeker slider
+            function seekTo(){
+                seekto = curr_track.duration * (seek_slider.value / 100);
+                curr_track.currentTime = seekto;
+            }
+ 
+            // volume slider
+            function setVolume(){
+                curr_track.volume = volume_slider.value / 100;
+            }
+ 
+            setVolume();
+ 
+            function seekUpdate(){
+                let seekPosition = 0;
+ 
+                // check if the current track duration is a legible number
+                if (!isNaN(curr_track.duration)){
+                    seekPosition = curr_track.currentTime * (100 / curr_track.duration);
+                    seek_slider.value = seekPosition;
+ 
+                    // calculate the time left and the total duration
+                    let currentMinutes = Math.floor(curr_track.currentTime / 60);
+                    let currentSeconds = Math.floor(curr_track.currentTime - currentMinutes * 60);
+                    let durationMinutes = Math.floor(curr_track.duration / 60);
+                    let durationSeconds = Math.floor(curr_track.duration - durationMinutes * 60);
+ 
+                    // adding a zero to the single digit time values
+                    if (currentSeconds < 10){ currentSeconds = "0" + currentSeconds; }
+                    if (durationSeconds < 10){ durationSeconds = "0" + durationSeconds; }
+                    if (currentMinutes < 10){ currentMinutes = currentMinutes; }
+                    if (durationMinutes < 10){ durationMinutes = durationMinutes; }
+ 
+                    curr_time.textContent = currentMinutes + ":" + currentSeconds;
+                    total_duration.textContent = durationMinutes + ":" + durationSeconds;
+                }
+            }
+        </script>
+      </aside>
+
+      <main>
+        <div class="Main">
+        <h1>Bienvenid@ a CAZUELA WEB!</h1> 
+        <!--<img src="Imagenes/HNI_0072.png" class="MII_FLOTANDO">-->
+        <p><strong>¿Y esto que o que?</strong></p>
+        <p>Aqui podrias encontrar lo mas divertidisimo en mi pedacito de internet! Ademas de que podrias
+          descargar mis traducciones, escuchar mis covers, saber sobre mi vida, etc! <br>Espero que les guste esta chachi pagina y nose eso muchas gracias omg OK</p>
+          <p><strong>LA PAGINA ok ahora esta un poco mas LISTA ASI Q NO esperen tanto PLSSS</strong></p>
+
+
+        </ol>
+        <div class="box_caz">
+        <P>Cuida a Cazu Teto!</P>
+        <iframe width="314" height="321" scrolling="no" src="https://gifypet.neocities.org/pet/pet.html?name=Cazu&dob=1754418046&gender=m&element=Water&pet=https%3A%2F%2Fcazuela316.github.io%2FCazuela-Web%2FImagenes%2Fcazu%2520sprite.png&map=town.gif&background=gify.jpg&tablecolor=black&textcolor=black" frameborder="0"></iframe>	
+        </div>
+
+                    <div class="boxunu">
+                <div class="cajayoskeana" style="overflow-y: scroll;">
+                    <center><h1>Fotos con mis amigos!</h1></center>
+                    <center><img src="Imagenes/galeria/wow (1).JPG" height="50%" width="100%"></center>
+                    <center><img src="Imagenes/galeria/wow (2).JPG" height="50%" width="100%"></center>
+                    <center><img src="Imagenes/galeria/wow (3).JPG" height="50%" width="100%"></center>
+                    <center><img src="Imagenes/galeria/wow (4).JPG" height="50%" width="100%"></center>
+                    <center><img src="Imagenes/galeria/wow (5).JPG" height="50%" width="100%"></center>
+                    <center><img src="Imagenes/galeria/wow (6).JPG" height="50%" width="100%"></center>
+                    <center><img src="Imagenes/galeria/wow (7).JPG" height="50%" width="100%"></center>
+                    <center><img src="Imagenes/galeria/wow (8).JPG" height="50%" width="100%"></center>
+                    <center><img src="Imagenes/galeria/wow (9).JPG" height="50%" width="100%"></center>
+                    <center><img src="Imagenes/galeria/wow (10).JPG" height="50%" width="100%"></center>
+                    <center><img src="Imagenes/galeria/wow (11).JPG" height="50%" width="100%"></center>
+                    <center><img src="Imagenes/galeria/wow (12).JPG" height="50%" width="100%"></center>
+                    <center><img src="Imagenes/galeria/wow (13).JPG" height="50%" width="100%"></center>
+                    <center><img src="Imagenes/galeria/wow (14).JPG" height="50%" width="100%"></center>
+                    <center><img src="Imagenes/galeria/wow (15).JPG" height="50%" width="100%"></center>
+                    <center><img src="Imagenes/galeria/wow (16).JPG" height="50%" width="100%"></center>
+                    <center><img src="Imagenes/galeria/wow (17).JPG" height="50%" width="100%"></center>
+                    <center><img src="Imagenes/galeria/wow (18).JPG" height="50%" width="100%"></center>
+                    <center><img src="Imagenes/galeria/wow (19).JPG" height="50%" width="100%"></center>
+                    <center><img src="Imagenes/galeria/wow (20).JPG" height="50%" width="100%"></center>
+                    <center><img src="Imagenes/galeria/wow (21).JPG" height="50%" width="100%"></center>
+                    <center><img src="Imagenes/galeria/wow (22).JPG" height="50%" width="100%"></center>
+                    <center><img src="Imagenes/galeria/wow (23).JPG" height="50%" width="100%"></center>
+                    <center><img src="Imagenes/galeria/wow (24).JPG" height="50%" width="100%"></center>
+                    <center><img src="Imagenes/galeria/wow (25).JPG" height="50%" width="100%"></center>
+
+                </div> 
+        </div>
+      </main>
+
+      <aside id="rightSidebar">
+        <center>
+        <h2>☆~ Anuncios! ~☆</h2>
+        <div class="box">
+          <p>Actualizacion de Tong-Nou!</p>
+          <p>Nuevos covers !</p>
+          <!--<p>Nueva actualizacion del Tomodachi Collection (1.1)!</p>-->
+          <!--<p>Len'en 1, 2 y Touhou Usojikuu Ya se pueden descargar directamente!</p>-->
+        </div>
+       <h2>--------☆--------</h2>
+        <h3>Eres la persona numero:</h3>
+        <script language="javascript" type="text/javascript" src="//counter1.fc2.com/counter.php?id=40457594&main=1"></script><noscript><img src="//counter1.fc2.com/counter_img.php?id=40457594&main=1" /></noscript>
+       <h3>En visitar mi pagina! ~☆</h3>
+       <h2>--------☆--------</h2>
+
+       <h3>Hay...</h3>
+        <script language="javascript" type="text/javascript" src="//counter1.fc2.com/views.php?id=40457594&main=1"></script><noscript><img src="//counter1.fc2.com/counter_now.php?id=40457594&main=1" /></noscript>
+        <h3>Personas en linea actualmente!</h3>
+               <h2>--------☆--------</h2>
+        <H2>Stamps de mis amigis!</H2>
+      
+         <a href="https://kokorovibration.neocities.org"><img src="https://kokorovibration.neocities.org/stam.gif"  alt="kokorovibration"></a> 
+        <a href="https://koshonet.neocities.org"> <img src="https://koshonet.neocities.org/imagenes/stamp.gif" alt="koshonet"> </a>
+                <h2>Agrega mi stamp a tu pagina!</h2>
+        <img src="Imagenes/Stamp Cazuelosa.gif" alt="Stamp!">
+        <div class="cajadestampscreo">
+        <Textarea><a href="https://cazuela316.github.io/Cazuela-Web/index.html"> <img src="Imagenes/Stamp Cazuelosa.gif" alt="Cazuela Web!!!"></a></Textarea></div>
+        </aside>
+        </center>
+    </div>
+
+    <footer id="footer">
+      <p>Cazuela ~ Cazuela Web 2025</p>
+    </footer>
+  </div>
+</body>
+</html>
