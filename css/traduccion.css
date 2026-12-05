@@ -1,6 +1,5 @@
 /* Variables */
 :root {
-  --header-image: url('https://sadhost.neocities.org/images/layouts/wp.jpeg');
   --body-bg-image: repeating-linear-gradient(180deg, #ffffff 0px, #ffffff 3px, #ebebeb 3px, #ebebeb 5px); /* antes: url(../Imagenes/fondos/spark_moraler_blue.gif) */
   --content: #ffffff;
 }
@@ -309,6 +308,18 @@ main.tablon {
 
 .chinche-naranja {
   background: radial-gradient(circle at 35% 30%, #ffffff 0px, #ffffff 2px, #ffd27a 4px, #f0920f 75%);
+}
+
+.chinche-azul {
+  background: radial-gradient(circle at 35% 30%, #ffffff 0px, #ffffff 2px, #7c7aff 4px, #0f1af0 75%);
+}
+
+.chinche-morado {
+  background: radial-gradient(circle at 35% 30%, #ffffff 0px, #ffffff 2px, #a07aff 4px, #8b0ff0 75%);
+}
+
+.chinche-verde {
+  background: radial-gradient(circle at 35% 30%, #ffffff 0px, #ffffff 2px, #9dff7a 4px, #1af00f 75%);
 }
 
 /* Mii del que hizo la traduccion */
