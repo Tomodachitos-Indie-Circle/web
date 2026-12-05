@@ -240,7 +240,13 @@ main.tablon {
   box-shadow: 0 3px 6px rgba(0, 0, 0, 0.18);
   text-decoration: none;
   font-weight: normal;
+  /* --x y --y los cambia js/tablon.js cuando arrastras el sobre */
+  transform: translate(var(--x, 0px), var(--y, 0px));
   transition: transform 0.15s ease, box-shadow 0.15s ease;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-drag: none;
 }
 
 /* Las dos lineas diagonales de la solapa del sobre */
@@ -255,8 +261,21 @@ main.tablon {
 }
 
 #container a.sobre:hover {
-  transform: translateY(-3px) rotate(-1deg);
+  transform: translate(var(--x, 0px), var(--y, 0px)) translateY(-3px) rotate(-1deg);
   box-shadow: 0 0 0 3px #34beed, 0 6px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Sobre mientras lo arrastras: se levanta un poco y se inclina */
+#container a.sobre.arrastrando {
+  cursor: grabbing;
+  transition: none;
+  transform: translate(var(--x, 0px), var(--y, 0px)) scale(1.06) rotate(-3deg);
+  box-shadow: 0 0 0 3px #34beed, 0 12px 20px rgba(0, 0, 0, 0.3);
+}
+
+.sobre img {
+  pointer-events: none;
+  -webkit-user-drag: none;
 }
 
 /* Sobre blanco (como el "Today's..." de la Wii) */
@@ -307,13 +326,77 @@ main.tablon {
   z-index: 1;
 }
 
+/* Grupo de Miis del sobre (de 1 a 5). Mientras mas Miis, mas chiquitos y mas juntitos */
+.sobre-miis {
+  position: absolute;
+  top: 5px;
+  left: 6px;
+  right: 6px;
+  display: flex;
+  z-index: 1;
+}
+
+.sobre-miis img {
+  width: 27%;
+  max-width: 56px;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.35));
+}
+
+/* Desde el 2do Mii, se montan un poquito sobre el anterior */
+.sobre-miis img + img {
+  margin-left: -7%;
+}
+
+/* 3 o mas Miis */
+.sobre-miis:has(img:nth-child(3)) img {
+  width: 23%;
+}
+
+/* 4 o mas Miis */
+.sobre-miis:has(img:nth-child(4)) img {
+  width: 21%;
+}
+
+/* 5 Miis */
+.sobre-miis:has(img:nth-child(5)) img {
+  width: 19%;
+}
+
+/* Maximo 5: del 6to en adelante no se muestran */
+.sobre-miis img:nth-child(n+6),
+.carta-miis img:nth-child(n+6) {
+  display: none;
+}
+
+/* Grupo de Miis en la cabecera de la carta abierta */
+.carta-miis {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.carta-miis img {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.35));
+}
+
+.carta-miis img + img {
+  margin-left: -16px;
+}
+
 /* "Wii" clarito en medio del sobre */
 .sobre-marca {
   position: absolute;
-  top: 34%;
-  left: 0;
-  right: 0;
+  top: 47%;
+  left: 8px;
+  right: 8px;
   text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   font-size: 14px;
   font-weight: bold;
   color: rgba(0, 0, 0, 0.13);
@@ -350,7 +433,7 @@ main.tablon {
   color: #7a7a7a;
 }
 
-#container a.boton-redondo {
+#container .boton-redondo {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -364,13 +447,22 @@ main.tablon {
   text-decoration: none;
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.18);
   transition: box-shadow 0.2s ease;
+  padding: 0;
+  font-family: inherit;
+  cursor: pointer;
 }
 
-#container a.boton-redondo-wii {
+/* Grupo de botones de la izquierda de la barra */
+.barra-botones {
+  display: flex;
+  gap: 12px;
+}
+
+#container .boton-redondo-wii {
   font-size: 20px;
 }
 
-#container a.boton-redondo:hover {
+#container .boton-redondo:hover {
   box-shadow: 0 0 12px rgba(52, 190, 237, 0.8);
 }
 
@@ -564,6 +656,19 @@ main.tablon {
 }
 
 @media only screen and (max-width: 800px) {
+  .carta-miis img {
+    width: 40px;
+    height: 40px;
+  }
+
+  .carta-miis img + img {
+    margin-left: -12px;
+  }
+
+  .sobre-marca {
+    font-size: 11px;
+  }
+
   main.tablon {
     padding: 14px 14px 0 14px;
   }

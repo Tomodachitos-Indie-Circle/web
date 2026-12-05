@@ -9,9 +9,8 @@
   <!--<script language="javascript" type="text/javascript" src="//counter1.fc2.com/counter.php?id=40457594&main=1"></script>-->
   <link rel="stylesheet" href="css/traduccion.css">
    <link rel="shortcut icon" href="Imagenes/Favicon.ico">
-</head>
 
-<!-- link preview -->
+  <!-- link preview -->
   <meta property="og:title" content="Tomodachitos Indie Circles">
   <meta property="og:description" content="¡Traducciones hechas por los tomodachitos!">
   <meta property="og:image" content="https://cazuela316.github.io/Cazuela-Web/Imagenes/galeria/wow%20(7).JPG">
@@ -19,9 +18,8 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Tomodachitos Indie Circles">
   <meta name="twitter:card" content="summary_large_image">
-</HEAD>
   <meta name="theme-color" content="#34BEED">
-<BODY BGCOLOR="#76F5EE" TEXT="#FFFFFF" LINK="#FF0000" VLINK="#1AC9C3" ALINK="#29FCFF" LEFTMARGIN="0" TOPMARGIN="0" RIGHTMARGIN="0" BOTTOMMARGIN="0" MARGINWIDTH="0" MARGINHEIGHT="0">
+</head>
 
 <body>
   <div id="container">
@@ -38,37 +36,49 @@
     <div id="flex">
       <main class="tablon" id="tablon">
         <!-- TABLON: cada <a class="sobre"> es un sobre. Su href="#carta-..." abre la carta con ese mismo id (mas abajo).
-             Para cambiar el Mii de un sobre, cambia el src de "sobre-mii" (y el de "carta-icono" en su carta). -->
-        <p class="tablon-ayuda">~ Haz clic en una carta para abrirla ~</p>
+             MIIS: dentro de <span class="sobre-miis"> (sobre) y <div class="carta-miis"> (carta) pon de 1 a 5 <img>, uno por persona.
+             El title="..." es el nombre que aparece al pasar el mouse. Si pones mas de 5, el 6to en adelante no se muestra. -->
+        <p class="tablon-ayuda">~ Haz clic en una carta para abrirla, o arrastrala para moverla ~</p>
 
         <div class="tablon-sobres">
           <a class="sobre" href="#carta-tongnou" title="Eastern Mind - The Lost Souls of Tong-Nou">
             <span class="chinche chinche-roja"></span>
-            <img class="sobre-mii" src="Imagenes/Miis/icono_cazu.png" alt="Mii de Cazuela">
+            <span class="sobre-miis">
+              <img src="Imagenes/Miis/icono_cazu.png" alt="Cazu" title="Cazu">
+              <img src="Imagenes/Miis/icono_sheo.png" alt="SheoM." title="SheoM.">
+            </span>
             <span class="sobre-marca">By Cazu ☆, SheoM. & Teal.dxr</span>
             <span class="sobre-titulo">Eastern Mind - The Lost Souls of Tong-Nou</span>
           </a>
           <a class="sobre" href="#carta-touhou" title="Touhou Usojikuu ~ Fools rush in">
             <span class="chinche chinche-naranja"></span>
-            <img class="sobre-mii" src="Imagenes/Miis/icono_cazu.png" alt="Mii de Cazuela">
+            <span class="sobre-miis">
+              <img src="Imagenes/Miis/icono_cazu.png" alt="Cazu" title="Cazu">
+            </span>
             <span class="sobre-marca">By Cazu ☆</span>
             <span class="sobre-titulo">Touhou Usojikuu ~ Fools rush in</span>
           </a>
           <a class="sobre" href="#carta-lenen2" title="Len'en 2 ESP">
             <span class="chinche chinche-roja"></span>
-            <img class="sobre-mii" src="Imagenes/Miis/icono_cazu.png" alt="Mii de Cazuela">
+            <span class="sobre-miis">
+              <img src="Imagenes/Miis/icono_cazu.png" alt="Cazu" title="Cazu">
+            </span>
             <span class="sobre-marca">By Cazu ☆</span>
             <span class="sobre-titulo">Len'en 2 ESP</span>
           </a>
           <a class="sobre" href="#carta-tomodachi" title="Tomodachi Collection ESP (Version 1.2)">
             <span class="chinche chinche-naranja"></span>
-            <img class="sobre-mii" src="Imagenes/Miis/icono_cazu.png" alt="Mii de Cazuela">
+            <span class="sobre-miis">
+              <img src="Imagenes/Miis/icono_cazu.png" alt="Cazu" title="Cazu">
+            </span>
             <span class="sobre-marca">By Cazu ☆</span>
             <span class="sobre-titulo">Tomodachi Collection ESP (Version 1.2)</span>
           </a>
           <a class="sobre" href="#carta-lenen1" title="Len'en 1 ESP">
             <span class="chinche chinche-naranja"></span>
-            <img class="sobre-mii" src="Imagenes/Miis/icono_cazu.png" alt="Mii de Cazuela">
+            <span class="sobre-miis">
+              <img src="Imagenes/Miis/icono_cazu.png" alt="Cazu" title="Cazu">
+            </span>
             <span class="sobre-marca">By Cazu ☆</span>
             <span class="sobre-titulo">Len'en 1 ESP</span>
           </a>
@@ -92,7 +102,10 @@
 
         <!-- Barra de abajo, como la del tablon de la Wii -->
         <div class="tablon-barra">
-          <a class="boton-redondo" href="redes_sociales.html" title="Redes sociales">✉</a>
+          <div class="barra-botones">
+            <a class="boton-redondo" href="redes_sociales.html" title="Redes sociales">✉</a>
+            <button class="boton-redondo" id="ordenar-cartas" type="button" title="Ordenar las cartas">↺</button>
+          </div>
           <span class="tablon-fecha" id="tablon-fecha">Tablon</span>
           <a class="boton-redondo boton-redondo-wii" href="index.html" title="Volver al inicio">Wii</a>
         </div>
@@ -152,10 +165,13 @@
         <a class="carta-fondo" href="#tablon" aria-label="Cerrar"></a>
         <article class="carta">
             <header class="carta-cabecera">
-              <img class="carta-icono" src="Imagenes/Miis/icono_cazu.png" alt="Mii de Cazuela">
+              <div class="carta-miis">
+                <img src="Imagenes/Miis/icono_cazu.png" alt="Cazu" title="Cazu">
+                <img src="Imagenes/Miis/icono_sheo.png" alt="SheoM." title="SheoM.">
+              </div>
               <div>
                 <h2>Eastern Mind - The Lost Souls of Tong-Nou</h2>
-                <span class="carta-remitente">De: Cazuela ~ Traduccion al español</span>
+                <span class="carta-remitente">De: Cazu ☆, SheoM. & Teal.dxr ~ Traduccion al español</span>
               </div>
               <a class="carta-x" href="#tablon" title="Cerrar">✕</a>
             </header>
@@ -189,7 +205,9 @@
         <a class="carta-fondo" href="#tablon" aria-label="Cerrar"></a>
         <article class="carta">
             <header class="carta-cabecera">
-              <img class="carta-icono" src="Imagenes/Miis/icono_cazu.png" alt="Mii de Cazuela">
+              <div class="carta-miis">
+                <img src="Imagenes/Miis/icono_cazu.png" alt="Cazu" title="Cazu">
+              </div>
               <div>
                 <h2>Touhou Usojikuu ~ Fools rush in</h2>
                 <span class="carta-remitente">De: Cazuela ~ Traduccion al español</span>
@@ -227,7 +245,9 @@
         <a class="carta-fondo" href="#tablon" aria-label="Cerrar"></a>
         <article class="carta">
             <header class="carta-cabecera">
-              <img class="carta-icono" src="Imagenes/Miis/icono_cazu.png" alt="Mii de Cazuela">
+              <div class="carta-miis">
+                <img src="Imagenes/Miis/icono_cazu.png" alt="Cazu" title="Cazu">
+              </div>
               <div>
                 <h2>Len'en 2 ESP</h2>
                 <span class="carta-remitente">De: Cazuela ~ Traduccion al español</span>
@@ -263,7 +283,9 @@
         <a class="carta-fondo" href="#tablon" aria-label="Cerrar"></a>
         <article class="carta">
             <header class="carta-cabecera">
-              <img class="carta-icono" src="Imagenes/Miis/icono_cazu.png" alt="Mii de Cazuela">
+              <div class="carta-miis">
+                <img src="Imagenes/Miis/icono_cazu.png" alt="Cazu" title="Cazu">
+              </div>
               <div>
                 <h2>Tomodachi Collection ESP (Version 1.2)</h2>
                 <span class="carta-remitente">De: Cazuela ~ Traduccion al español</span>
@@ -313,7 +335,9 @@
         <a class="carta-fondo" href="#tablon" aria-label="Cerrar"></a>
         <article class="carta">
             <header class="carta-cabecera">
-              <img class="carta-icono" src="Imagenes/Miis/icono_cazu.png" alt="Mii de Cazuela">
+              <div class="carta-miis">
+                <img src="Imagenes/Miis/icono_cazu.png" alt="Cazu" title="Cazu">
+              </div>
               <div>
                 <h2>Len'en 1 ESP</h2>
                 <span class="carta-remitente">De: Cazuela ~ Traduccion al español</span>
@@ -350,7 +374,9 @@
           <div class="tablon-sobres">
           <a class="sobre" href="#carta-tongnou" title="Eastern Mind - The Lost Souls of Tong-Nou">
             <span class="chinche chinche-roja"></span>
-            <img class="sobre-mii" src="Imagenes/Miis/icono_cazu.png" alt="Mii de Cazuela">
+            <span class="sobre-miis">
+              <img src="Imagenes/Miis/icono_cazu.png" alt="Cazu" title="Cazu">
+            </span>
             <span class="sobre-marca">Wii</span>
             <span class="sobre-titulo">Eastern Mind - The Lost Souls of Tong-Nou</span>
           </a>  
@@ -387,6 +413,9 @@
         var mm = String(hoy.getMonth() + 1).padStart(2, "0");
         document.getElementById("tablon-fecha").textContent = dias[hoy.getDay()] + " " + dd + "/" + mm;
       </script>
+
+      <!-- Permite arrastrar los sobres por el tablon -->
+      <script src="js/tablon.js"></script>
     </div>
 
     <footer id="footer">
