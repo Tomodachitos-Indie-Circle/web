@@ -9,19 +9,17 @@
   <!--<script language="javascript" type="text/javascript" src="//counter1.fc2.com/counter.php?id=40457594&main=1"></script>-->
   <link rel="stylesheet" href="css/traduccion.css">
    <link rel="shortcut icon" href="Imagenes/Favicon.ico">
-</head>
 
-<!-- link preview -->
+  <!-- link preview -->
   <meta property="og:title" content="Tomodachitos Indie Circles">
   <meta property="og:description" content="'¿Como se parchea?' ¡Descubramoslo!">
   <meta property="og:image" content="https://cazuela316.github.io/Cazuela-Web/Imagenes/galeria/wow%20(7).JPG">
-  <meta property="og:url" content="https://tomodachitos-indie-circle.github.io/web/traduccion.html">
+  <meta property="og:url" content="https://tomodachitos-indie-circle.github.io/web/howto.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Tomodachitos Indie Circles">
   <meta name="twitter:card" content="summary_large_image">
-</HEAD>
   <meta name="theme-color" content="#34BEED">
-<BODY BGCOLOR="#76F5EE" TEXT="#FFFFFF" LINK="#FF0000" VLINK="#1AC9C3" ALINK="#29FCFF" LEFTMARGIN="0" TOPMARGIN="0" RIGHTMARGIN="0" BOTTOMMARGIN="0" MARGINWIDTH="0" MARGINHEIGHT="0">
+</head>
 
 <body>
   <div id="container">
@@ -36,50 +34,147 @@
     </div>
 
     <div id="flex">
-      <main>
-        <h1>Como aplicar el parche?</h1>
-        <p>Okei me di cuenta que esto puede estar muy complicado para personas que NO saben sobre esto, asi que les dare un tutorial!</p>
+      <main class="guia" id="arriba">
+        <h1>¿Como aplicar el parche?</h1>
+        <p>Okei, es un proceso facil, ¡pero puede parecer super complicado!</p>
         <h1 class="advertencia">⚠️ El uso indebido de esta guia queda a la resposabilidad total del usuario. ⚠️</h1>
 
-        <h1>Cosas que tienes que tener antes de comenzar a parchear:</h1>
-        <OL>
-          <li>Una ROM del Tomodachi Collection en la version <strong>LIMPIA</strong> <br>Por obvias razones no les puedo decir en donde encontrarlo, pero con una busqueda rapida en google lo encontraran jiji</li>
-          <li>El parche descargado osea duhhh (El .zip)</li>
-        </OL>
-                <p><strong>※ Con rom limpia me refiero a una rom que no tenga ningun parche antes, por ejemplo, una rom que ya viene parcheada de una version inglesa no va a funcionar.</strong></p>
-                <p><strong>※ La version del parche depende de que version sea tu rom. (Release 3873 o Rev 1)</strong></p>
-        <h1>Para personas con PC o Tablet:</h1>
-        <H1>!!! RECOMIENDO USAR ESTO !!!</H1>
-        <p><strong>PASO 1:</strong></p>
-        <p>Descarga y extrae el .zip de la traduccion y <a target="_blank" href="https://kotcrab.github.io/xdelta-wasm/">entra a esta pagina</a> veras una pantalla asi:</p>
-        <img src="Imagenes/howto/xdelta web.png" alt="" width="24%">
-        <P><strong>PASO 2:</strong></P>
-        <ul>
-          <li>En la parte que dice "Source File", debes poner la rom del Tomodachi Collection.</li>
-          <li>En la parte que dice "Patch", tienes que buscar el archivo "Tomodachi ESP ???<strong>.xdelta</strong>" </li>
-        </ul>
-        <P><strong>PASO 3:</strong></P>
-        <p>Dale click al boton que dice "Apply Patch", despues se descargara la ROM parcheada.</p>
-                <p><strong>PASO 4:</strong></p>
-        <P>Ponlo en tu emulador, una R4, tu DS, etc, y disfruta!</P>
+        <!-- MENU DE CONSOLAS: cada boton salta a la seccion con ese mismo id (#gba, #ps1, #ds) -->
+        <p class="guia-pregunta">¿Para que consola es tu juego?</p>
+        <nav class="guia-menu">
+          <a class="guia-boton" href="#gba">
+            <span class="guia-consola">GBA</span>
+            <span>Game Boy Advance</span>
+          </a>
+          <a class="guia-boton" href="#ps1">
+            <span class="guia-consola">PS1</span>
+            <span>PlayStation</span>
+          </a>
+          <a class="guia-boton" href="#ds">
+            <span class="guia-consola">DS</span>
+            <span>Nintendo DS</span>
+          </a>
+        </nav>
 
-                <h1>Para personas con celular (SOLO ANDROID):</h1>
-        <p><strong>PASO 1:</strong></p>
-        <p>Descarga y extrae el .zip de la traduccion, ademas descarga <a target="_blank" href="https://play.google.com/store/apps/details?id=org.emunix.unipatcher&pcampaignid=web_share">esta app</a> veras una pantalla asi:</p>
-        <img src="Imagenes/howto/unipatcher.jpg" alt="" width="24%">
-        <P><strong>PASO 2:</strong></P>
-        <ul>
-          <li>En la parte que dice "Archivo de parche", tienes que buscar el archivo "Tomodachi ESP ???<strong>.xdelta</strong>"</li>
-          <li>En la parte que dice "Archivo ROM", debes poner la rom del Tomodachi Collection.</li>
-          <li>En la parte que dice "Archivo resultante", es la ROM parcheada, puedes ponerle el nombre que quieras, <br>pero <strong>recuerda que tiene que terminar en .nds</strong>, ademas de dejara ponerla en una carpeta que quieras.<br>
-        </ul> 
-        <P><strong>PASO 3:</strong></P>
-        <p>Dale click al boton que tiene un diskette, aparecera una notificacion que dice "Se ha terminado el parcheo".</p>
-                <p><strong>PASO 4:</strong></p>
-        <P>Ponlo en tu emulador, una R4, tu DS, etc, y disfruta!</P>
-  </div>
-      <footer id="footer">
+        <!-- ==================== SECCION GBA ==================== -->
+        <section class="guia-seccion" id="gba">
+          <header class="guia-cabecera">
+            <span class="guia-consola">GBA</span>
+            <h2>Game Boy Advance</h2>
+          </header>
+          <div class="guia-cuerpo">
+            <!-- Escribe aqui la guia de GBA. Puedes copiar la estructura de la seccion DS (mas abajo) -->
+            <p class="guia-pronto">¡Pronto!</p>
+
+            <h3>Cosas que tienes que tener antes de comenzar a parchear:</h3>
+            <ol>
+              <li></li>
+            </ol>
+
+            <h3>Para personas con PC o Tablet:</h3>
+            <p class="guia-paso">PASO 1:</p>
+            <p></p>
+
+            <h3>Para personas con celular (SOLO ANDROID):</h3>
+            <p class="guia-paso">PASO 1:</p>
+            <p></p>
+          </div>
+          <a class="guia-arriba" href="#arriba">▲ Volver arriba</a>
+        </section>
+
+        <!-- ==================== SECCION PS1 ==================== -->
+        <section class="guia-seccion" id="ps1">
+          <header class="guia-cabecera">
+            <span class="guia-consola">PS1</span>
+            <h2>PlayStation</h2>
+          </header>
+          <div class="guia-cuerpo">
+            <!-- Escribe aqui la guia de PS1. Puedes copiar la estructura de la seccion DS (mas abajo) -->
+
+            <h3>Cosas que tienes que tener antes de comenzar a parchear:</h3>
+            <ol>
+              <li>Una ROM de tu juego <strong>LIMPIA</strong> <br>Por obvias razones no les puedo decir en donde encontrarlo, pero con una busqueda rapida en google lo encontraran jiji</li>
+              <li>Tu archivo .PPF</li>
+            </ol>
+
+            <h3>Para personas con PC o Tablet:</h3>
+            <p class="guia-paso">PASO 1:</p>
+            <p></p>
+
+            <h3>Para personas con celular (SOLO ANDROID):</h3>
+            <p class="guia-paso">PASO 1:</p>
+            <p></p>
+          </div>
+          <a class="guia-arriba" href="#arriba">▲ Volver arriba</a>
+        </section>
+
+        <!-- ==================== SECCION DS ==================== -->
+        <section class="guia-seccion" id="ds">
+          <header class="guia-cabecera">
+            <span class="guia-consola">DS</span>
+            <h2>Nintendo DS</h2>
+          </header>
+          <div class="guia-cuerpo">
+            <h3>Cosas que tienes que tener antes de comenzar a parchear:</h3>
+            <ol>
+              <li>Una ROM de tu juego <strong>LIMPIA</strong> <br>Por obvias razones no les puedo decir en donde encontrarlo, pero con una busqueda rapida en google lo encontraran jiji</li>
+              <li>El parche descargado osea duhhh (El .zip)</li>
+            </ol>
+            <p><strong>※ Con rom limpia me refiero a una rom que no tenga ningun parche antes, por ejemplo, una rom que ya viene parcheada de una version inglesa no va a funcionar.</strong></p>
+            <p><strong>※ La version del parche depende de que version sea tu rom.</strong></p>
+
+            <h3>Para personas con PC o Tablet:</h3>
+            <p class="guia-recomendado">!!! RECOMIENDO USAR ESTO !!!</p>
+            <p class="guia-paso">PASO 1:</p>
+            <p>Descarga y extrae el .zip (o el archivo .xdelta) de la traduccion y <a target="_blank" href="https://kotcrab.github.io/xdelta-wasm/">entra a esta pagina</a> veras una pantalla asi:</p>
+            <img src="Imagenes/howto/xdelta web.png" alt="" width="24%">
+            <p class="guia-paso">PASO 2:</p>
+            <ul>
+              <li>En la parte que dice "Source File", debes poner la ROM de tu juego.</li>
+              <li>En la parte que dice "Patch", tienes que buscar el archivo que descargaste y que termine con <strong>.xdelta</strong></li>
+            </ul>
+            <p class="guia-paso">PASO 3:</p>
+            <p>Dale click al boton que dice "Apply Patch", despues se descargara la ROM parcheada.</p>
+            <p class="guia-paso">PASO 4:</p>
+            <p>Ponlo en tu emulador, una R4, tu DS, etc, y disfruta!</p>
+
+            <h3>Para personas con celular (ANDROID):</h3>
+            <p class="guia-paso">PASO 1:</p>
+            <p>Descarga y extrae el .zip (o el archivo .xdelta) de la traduccion, ademas descarga <a target="_blank" href="https://play.google.com/store/apps/details?id=org.emunix.unipatcher&pcampaignid=web_share">esta app</a> veras una pantalla asi:</p>
+            <img src="Imagenes/howto/unipatcher.jpg" alt="" width="24%">
+            <p class="guia-paso">PASO 2:</p>
+            <ul>
+              <li>En la parte que dice "Archivo de parche", tienes que buscar el archivo que descargaste y que termine con <strong>.xdelta</strong></li>
+              <li>En la parte que dice "Archivo ROM", debes poner la ROM de tu juego.</li>
+              <li>En la parte que dice "Archivo resultante", es la ROM parcheada, puedes ponerle el nombre que quieras, <br>pero <strong>recuerda que tiene que terminar en .nds</strong>, ademas de dejara ponerla en una carpeta que quieras.</li>
+            </ul>
+            <p class="guia-paso">PASO 3:</p>
+            <p>Dale click al boton que tiene un diskette, aparecera una notificacion que dice "Se ha terminado el parcheo".</p>
+            <p class="guia-paso">PASO 4:</p>
+            <p>Ponlo en tu emulador, una R4, tu DS, etc, y disfruta!</p>
+
+            <h3>Para personas con celular (IOS):</h3>
+            <p class="guia-paso">PASO 1:</p>
+            <p>Descarga y extrae el .zip (o el archivo .xdelta) de la traduccion, ademas, ve a <a target="_blank" href="https://patchvault.app/patch/xdelta-to-ios">esta pagina</a> veras una pantalla asi:</p>
+            <img src="Imagenes/howto/patchvault.png" alt="" width="40%">
+            <p class="guia-paso">PASO 2:</p>
+            <ul>
+              <li>En la parte que dice "Upload Base ROM", debes poner la ROM de tu juego.</li>
+              <li>En la parte que dice "Upload Patch File", tienes que buscar el archivo que descargaste y que termine con <strong>.xdelta</strong></li>
+            </ul>
+            <p class="guia-paso">PASO 3:</p>
+            <p>Dale click al boton que dice "Apply Patch", despues se descargara la ROM parcheada.</p>
+            <p class="guia-paso">PASO 4:</p>
+            <p>Ponlo en tu emulador, una R4, tu DS, etc, y disfruta!</p>
+            </div>
+          <a class="guia-arriba" href="#arriba">▲ Volver arriba</a>
+        </section>
+      </main>
+    </div>
+
+    <footer id="footer">
       <p>Tomodachitos Indie Circles ~ 2026</p>
     </footer>
+  </div>
 </body>
 </html>
