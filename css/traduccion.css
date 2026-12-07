@@ -311,6 +311,10 @@ main.tablon {
   background: radial-gradient(circle at 35% 30%, #ffffff 0px, #ffffff 2px, #ffd27a 4px, #f0920f 75%);
 }
 
+.chinche-amarilla {
+  background: radial-gradient(circle at 35% 30%, #ffffff 0px, #ffffff 2px, #fffd7a 4px, #f0e10f 75%);
+}
+
 .chinche-azul {
   background: radial-gradient(circle at 35% 30%, #ffffff 0px, #ffffff 2px, #7c7aff 4px, #0f1af0 75%);
 }
